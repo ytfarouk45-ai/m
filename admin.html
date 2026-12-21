@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin — Mr Barista</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:#f6f1e9;color:#2c1d14;display:flex;height:100dvh}
+[hidden]{display:none!important}
+aside{width:180px;background:#2c1d14;padding:12px;display:flex;flex-direction:column;gap:8px}
+button,select,input{font:inherit;padding:8px 10px;border:1px solid #cdbba6;border-radius:6px;background:#fff;color:#2c1d14}
+button{cursor:pointer}.pri{background:#8a4b25;color:#fff;border-color:#8a4b25}
+main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.bar{display:flex;gap:6px;padding:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #ddd0bf;max-height:38dvh;overflow:auto}
+input[type=color]{width:42px;height:36px;padding:2px}
+iframe{flex:1;border:0;width:100%;min-height:0}
+#stats{padding:20px;overflow:auto}table{width:100%;max-width:560px;border-collapse:collapse;margin-bottom:24px}td{padding:8px;border-bottom:1px solid #ddd0bf}
+.big{display:flex;gap:32px;flex-wrap:wrap}.big b{display:block;font-size:34px}
+#login{margin:auto;display:grid;gap:10px;width:min(300px,90vw)}
+#msg{position:fixed;bottom:12px;right:12px;background:#2c1d14;color:#fff;padding:10px 14px;border-radius:6px}
+@media(max-width:700px){body{flex-direction:column}aside{width:auto;flex-direction:row;overflow:auto;flex:none}}
+</style></head><body>
+<div id="login"><h2>Administration</h2><input id="em" type="email" placeholder="E-mail"><input id="pw" type="password" placeholder="Mot de passe"><button class="pri" id="go">Se connecter</button></div>
+<aside hidden><button data-a="stats">Statistiques</button><button data-a="design">Design du site</button><button data-a="logout">Déconnexion</button></aside>
+<main hidden>
+<div id="stats"><select id="days"><option value="1">24 heures</option><option value="7" selected>7 jours</option><option value="30">30 jours</option><option value="3650">Tout</option></select><div id="out"></div></div>
+<div class="bar" id="bar" hidden>
+<button class="pri" data-a="publish">Publier</button><button data-a="save">Enregistrer le brouillon</button><button data-a="undo">Annuler</button><button data-a="restore">Version précédente</button>
+<select id="font"><option value="">Police</option><option>Playfair Display</option><option>Inter</option><option>Pinyon Script</option><option>Georgia</option><option>Arial</option></select>
+<input id="size" type="number" min="8" max="200" placeholder="Taille" style="width:80px"><input id="color" type="color" title="Couleur du texte">
+<button data-a="bold"><b>G</b></button><button data-a="italic"><i>I</i></button><button data-a="link">Lien</button><button data-a="media">Image / vidéo</button>
+<button data-a="card">+ Carte</button><button data-a="text">+ Texte</button><button data-a="section">+ Section</button>
+<button data-a="up">Section ↑</button><button data-a="down">Section ↓</button><button data-a="del">Supprimer l’élément</button><button data-a="delsec">Supprimer la section</button>
+<span id="vars">Couleurs du site : </span></div>
+<iframe id="f" sandbox="allow-same-origin" hidden></iframe>
+</main><input type="file" id="file" accept="image/*,video/mp4,video/webm" hidden><div id="msg" hidden></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="config.js"></script><script src="admin.js"></script></body></html>
