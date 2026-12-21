@@ -1,6 +1,6 @@
--- Remplacez admin@exemple.com ci-dessous par votre e-mail.
+-- Adresse e-mail de l’administrateur : Mr@gmail.com.
 create function is_admin() returns boolean language sql stable as
-$$ select coalesce(auth.jwt()->>'email','') = 'admin@exemple.com' $$;
+$$ select coalesce(auth.jwt()->>'email','') = 'Mr@gmail.com' $$;
 
 create table content(id text primary key check (id in ('live','draft','backup')), data jsonb not null);
 alter table content enable row level security;
