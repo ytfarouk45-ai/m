@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://mrr-barista.netlify.app/og-image.jpg">
 
 <meta name="claude:search" content="Portfolio d'un barman professionnel et formateur, style éditorial crème et café. Un curseur lentille révèle le portrait en couleur, des fruits flottent derrière. Cocktails, coffee art, pâtisserie, viennoiserie, formations et réalisations en images et vidéo.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://kcdpryvxssntucnkrctr.supabase.co" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,700&family=Inter:wght@400;500&family=Pinyon+Script&display=swap">
 <style>
 :root{--bg:#efeee9;--ink:#17100b;--mute:#6f675e;--card:#e6e2d8;--gold:#b8873a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -140,6 +140,11 @@ h2{font-weight:700;font-size:clamp(32px,5vw,64px);letter-spacing:-.01em;position
 .av .send{background:rgba(23,16,11,.78);color:var(--bg);border-color:rgba(255,255,255,.3);padding:14px}
 .av .stars button{background:transparent}
 .av ul:empty{display:none}
+.av ul{display:flex;direction:ltr;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px}
+.av ul:empty{display:none}
+.av li{box-sizing:border-box;flex:0 0 200px;min-height:290px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;scroll-snap-align:start}
+.av li p{margin:0;max-width:100%}
+.av li b{margin:0}
 .av .add{margin-top:8px;padding:9px 18px}
 .av ul:empty+.add{margin-top:24px}
 .av dialog{box-sizing:border-box;width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;padding:0;border:0;border-radius:26px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(23,16,11,.3)}
@@ -163,7 +168,7 @@ h2{font-weight:700;font-size:clamp(32px,5vw,64px);letter-spacing:-.01em;position
     <div class="name serif">MR<br>BARISTA</div>
     <div class="tag">PORTFOLIO</div>
     <div class="sub">Barman professionnel &amp; formateur. Cocktails, coffee art, pâtisserie.</div>
-    <div class="sigimg">L'Art du Goût</div><img class="person" alt="Mr Barista" src="media/0dd8ef5a43.webp">
+    <div class="sigimg">L'Art du Goût</div><img class="person" fetchpriority="high" alt="Mr Barista" src="media/0dd8ef5a43.webp">
   </div>
   <div class="layer reveal" id="rv">
     <div class="name serif">MR<br>BARISTA</div>
@@ -194,7 +199,7 @@ h2{font-weight:700;font-size:clamp(32px,5vw,64px);letter-spacing:-.01em;position
   <h2 class="serif rv">Réalisations</h2>
   <div class="works">
     <div class="card rv"><div class="img" style="aspect-ratio:auto;height:auto"><img src="media/p-brunch.jpg" alt="Brunch" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover"></div><div><h3>Brunch &amp; petit-déjeuner</h3><p>Fruits frais, café et jus d’orange</p></div></div>
-    <div class="card rv"><div class="img"><video muted loop playsinline preload="metadata" poster="media/9148ca88a0.jpg" src="media/df8bdce8d9.mp4"></video></div><div><h3>Petit-déjeuner</h3><p>Pain complet, œufs, fruits secs &amp; jus frais</p></div></div>
+    <div class="card rv"><div class="img"><video muted loop playsinline preload="none" poster="media/9148ca88a0.jpg" src="media/df8bdce8d9.mp4"></video></div><div><h3>Petit-déjeuner</h3><p>Pain complet, œufs, fruits secs &amp; jus frais</p></div></div>
     <div class="card rv"><div class="img" style="aspect-ratio:auto;height:auto"><video muted loop playsinline preload="none" poster="media/v-croissant.jpg" src="media/v-croissant.mp4" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover"></video></div><div><h3>Croissant Benedict</h3><p>Viennoiserie salée, œufs brouillés &amp; sauce hollandaise</p></div></div>
     <div class="card rv"><div class="img" style="aspect-ratio:auto;height:auto"><video muted loop playsinline preload="none" poster="media/v-latte.jpg" src="media/v-latte.mp4" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover"></video></div><div><h3>Latte Art</h3><p>La précision du geste</p></div></div>
     <div class="card rv"><div class="img" style="aspect-ratio:auto;height:auto"><video muted loop playsinline preload="none" poster="media/v-dessert.jpg" src="media/v-dessert.mp4" style="width:100%;height:auto;aspect-ratio:4/5;object-fit:cover"></video></div><div><h3>Dessert à l’assiette</h3><p>Glace, fruits rôtis &amp; feuille de menthe</p></div></div>
