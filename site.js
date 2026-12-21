@@ -10,6 +10,7 @@
     if(d&&d.data&&typeof d.data.html==='string'&&!/[\u0600-\u06ff]/.test(d.data.html)){
       root.innerHTML=d.data.html;
       for(var k in (d.data.vars||{}))document.documentElement.style.setProperty(k,d.data.vars[k]);
+      root.style.visibility='';// afficher sans attendre toutes les images
       // Do not let an old/broken Supabase draft hide the local portfolio assets.
       var imgs=[].slice.call(root.querySelectorAll('img')).filter(function(i){return !!i.getAttribute('src')});
       var broken=await Promise.all(imgs.map(function(el){return new Promise(function(resolve){
