@@ -46,6 +46,16 @@ function pick(t){
   var text=Array.from(t.childNodes).some(function(n){return n.nodeType==3&&n.textContent.trim()});
   if(text&&!t.closest('svg')){t.setAttribute('contenteditable','true');t.focus()}
   $('size').value=parseInt(f.contentWindow.getComputedStyle(t).fontSize);
+  var portrait=t.matches('.person')?t:null;
+  ['personH','personX','personY'].forEach(function(id){$(id).disabled=!portrait});
+  if(portrait){
+    var cs=f.contentWindow.getComputedStyle(portrait);
+    $('personH').value=Math.round(portrait.getBoundingClientRect().height);
+    $('personX').value=parseInt(portrait.style.left)||0;
+    $('personY').value=parseInt(portrait.style.top)||0;
+  }else{
+    $('personH').value='';$('personX').value='';$('personY').value='';
+  }
 }
 function snap(){if(!R)return;hist.push({h:clean(),v:Object.assign({},vars)});if(hist.length>40)hist.shift();dirty=true}
 function clean(){
@@ -88,7 +98,20 @@ var act={
   up:function(){var s=section();if(s&&s.previousElementSibling&&!s.previousElementSibling.matches('#pin,nav')){snap();s.previousElementSibling.before(s);s.scrollIntoView()}},
   down:function(){var s=section();if(s&&s.nextElementSibling){snap();s.nextElementSibling.after(s);s.scrollIntoView()}},
   del:function(){if(!sel)return;if(sel.closest('#hero')&&sel.matches('#hero,.layer,.person'))return say('Cet élément est nécessaire à l’animation');var e=sel.closest('.card,.step,.tech i,.ig a')||sel;if(e.id=='pin')return;snap();clear();e.remove()},
-  delsec:function(){var s=section();if(!s)return say('Cette section ne peut pas être supprimée');if(confirm('Supprimer toute la section ?')){snap();clear();s.remove()}}
+  delsec:function(){var s=section();if(!s)return say('Cette section ne peut pas être supprimée');if(confirm('Supprimer toute la section ?')){snap();clear();s.remove()}},
+  personApply:function(){
+    if(!sel||!sel.matches('.person'))return say('Sélectionnez d’abord la photo du portrait');
+    var h=+$('personH').value,x=+$('personX').value,y=+$('personY').value;
+    if(!h||h<80||h>1400)return say('Hauteur invalide (80 à 1400 px)');
+    snap();
+    sel.style.height=h+'px';
+    sel.style.width='auto';
+    sel.style.objectFit='contain';
+    sel.style.position='relative';
+    sel.style.left=(x||0)+'px';
+    sel.style.top=(y||0)+'px';
+    dirty=true;say('Position et taille du portrait modifiées');
+  }
 };
 function load(h,v){clear();R.innerHTML=h;D.documentElement.removeAttribute('style');vars=Object.assign({},v);for(var k in vars)D.documentElement.style.setProperty(k,vars[k]);counters();dirty=true}
 function style(p,v){if(!sel)return say('Sélectionnez d’abord un texte');snap();sel.style[p]=v;if(p=='color')sel.style.webkitTextFillColor=v}
