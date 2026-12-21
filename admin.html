@@ -21,7 +21,7 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:0}
 @media(max-width:760px){body{flex-direction:column;padding:8px;gap:8px}aside{width:auto;flex-direction:row;overflow:auto;padding:8px}aside h1{display:none}aside button,aside a{white-space:nowrap}aside [data-a=logout]{margin:0}.two{grid-template-columns:1fr}}
 </style></head><body>
 <div id="login"><h2>Administration</h2><input id="em" type="email" placeholder="E-mail"><input id="pw" type="password" placeholder="Mot de passe"><button class="pri" id="go">Se connecter</button></div>
-<aside hidden><h1>☕ Mr Barista</h1><button data-a="stats" class="on">◧ Statistiques</button><button data-a="design">✎ Design du site</button><a href="/" target="_blank">↗ Voir le site</a><button data-a="logout">Déconnexion</button></aside>
+<aside hidden><h1>☕ Mr Barista</h1><button data-a="stats" class="on">◧ Statistiques</button><button data-a="design">✎ Design du site</button><a href="/" target="_blank">↗ Voir le site</a><a href="avis.html">★ Avis clients</a><button data-a="logout">Déconnexion</button></aside>
 <main hidden>
 <div id="stats"><div class="head"><h2>Tableau de bord</h2><select id="days"><option value="1">24 heures</option><option value="7" selected>7 jours</option><option value="30">30 jours</option><option value="3650">Tout</option></select></div><div id="out"></div></div>
 <div class="bar" id="bar" hidden>

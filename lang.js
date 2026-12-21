@@ -1,6 +1,7 @@
 // Bouton de langue FR / EN. Pour ajouter un texte : "français":"english"
 (function(){
 var T={
+"Tout":"All","Café":"Coffee","Desserts & plats":"Desserts & food","Avis clients":"Customer reviews","Envoyer mon avis":"Send my review","Choisissez une note.":"Choose a rating.","Merci ! Votre avis sera publié après validation.":"Thank you! Your review will appear after approval.","Envoi impossible. Réessayez plus tard.":"Could not send. Please try again later.",
 "Barman professionnel & formateur. Cocktails, coffee art, pâtisserie.":"Professional bartender & trainer. Cocktails, coffee art, pastry.",
 "Parcours":"Journey","Cappuccino, latte art, la précision du geste.":"Cappuccino, latte art, precision in every move.",
 "Mixologie & Cocktails":"Mixology & Cocktails","Des cocktails créatifs, équilibrés et soigneusement dressés.":"Creative, balanced and carefully presented cocktails.",

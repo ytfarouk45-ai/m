@@ -56,3 +56,57 @@
   function k2(){if(!rn){rn=true;requestAnimationFrame(lp)}}
   addEventListener('scroll',k2,{passive:true});addEventListener('resize',k2);k2();
 })();
+
+;(function(){
+  if(!matchMedia('(max-width:640px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var box=document.querySelector('.tech');if(!box||!box.children.length)return;
+  var items=[].slice.call(box.children),first=items[0],copy;
+  items.forEach(function(el,i){var c=el.cloneNode(true);c.setAttribute('aria-hidden','true');box.appendChild(c);if(!i)copy=c});
+  var pos=0,hold=false,until=0,last=0,speed=40; /* speed: pixels per second */
+  box.addEventListener('touchstart',function(){hold=true},{passive:true});
+  function release(){hold=false;until=performance.now()+1500}
+  box.addEventListener('touchend',release);box.addEventListener('touchcancel',release);
+  requestAnimationFrame(function step(t){
+    var dt=Math.min((t-last)/1000,.05);last=t;
+    var w=copy.offsetLeft-first.offsetLeft;
+    if(hold||t<until||Math.abs(box.scrollLeft-pos)>2)pos=box.scrollLeft;
+    if(!hold&&t>=until){pos+=speed*dt;if(w&&pos>=w)pos-=w;box.scrollLeft=pos}
+    requestAnimationFrame(step)});
+})();
+
+;(function(){
+  /* filtre des réalisations */
+  var works=document.querySelector('.works');
+  if(works){
+    var cats={cafe:/latte|cappuccino|caf[eé]|th[eé]s|matin|coffee|\btea\b|morning/i,cocktail:/cocktail|mojito/i,food:/brunch|déjeuner|croissant|dessert|pizza|crêpe|gâteau|breakfast|chocolate|pastry/i};
+    var bar=document.createElement('div');bar.className='flt';
+    [['all','Tout'],['cafe','Café'],['cocktail','Cocktails'],['food','Desserts & plats']].forEach(function(f,i){
+      var b=document.createElement('button');b.type='button';b.textContent=f[1];b.setAttribute('aria-pressed',!i);
+      b.onclick=function(){
+        [].forEach.call(bar.children,function(x){x.setAttribute('aria-pressed',x===b)});
+        [].forEach.call(works.children,function(c){var h=c.querySelector('h3');c.hidden=f[0]!=='all'&&!(h&&cats[f[0]].test(h.textContent));c.classList.add('on')});
+        works.scrollLeft=0};
+      bar.appendChild(b)});
+    works.parentNode.insertBefore(bar,works);
+  }
+  /* avis clients */
+  var C=window.CFG,c=document.querySelector('.contact');if(!C||!c)return;
+  var H={apikey:C.key,'Content-Type':'application/json'},api=C.url+'/rest/v1/reviews';
+  var s=document.createElement('section');s.className='av';
+  s.innerHTML='<h2>Avis clients</h2><ul></ul><form><div class="stars" role="group" aria-label="Note"></div><input name="n" placeholder="Votre nom" aria-label="Votre nom" required maxlength="40"><textarea name="m" rows="3" placeholder="Votre avis" aria-label="Votre avis" required maxlength="400"></textarea><button class="send">Envoyer mon avis</button><p role="status"></p></form>';
+  c.parentNode.insertBefore(s,c);
+  var note=0,stars=s.querySelector('.stars'),form=s.querySelector('form'),msg=s.querySelector('[role=status]');
+  function paint(){[].forEach.call(stars.children,function(b,i){b.textContent=i<note?'★':'☆';b.setAttribute('aria-pressed',i<note)})}
+  [1,2,3,4,5].forEach(function(n){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',n+' sur 5');b.onclick=function(){note=n;paint()};stars.appendChild(b)});paint();
+  form.onsubmit=function(e){
+    e.preventDefault();
+    if(!note){msg.textContent='Choisissez une note.';return}
+    var send=form.querySelector('.send');send.disabled=true;
+    fetch(api,{method:'POST',headers:H,body:JSON.stringify({name:form.elements.n.value.trim(),message:form.elements.m.value.trim(),rating:note})})
+      .then(function(r){if(!r.ok)throw 0;form.reset();note=0;paint();msg.textContent='Merci ! Votre avis sera publié après validation.'})
+      .catch(function(){msg.textContent='Envoi impossible. Réessayez plus tard.'})
+      .then(function(){send.disabled=false})};
+  fetch(api+'?approved=eq.true&select=name,message,rating&order=created_at.desc&limit=12',{headers:H}).then(function(r){return r.ok?r.json():[]}).then(function(l){
+    l.forEach(function(a){var li=document.createElement('li'),st=document.createElement('span'),p=document.createElement('p'),b=document.createElement('b');
+      st.className='st';st.textContent='★★★★★'.slice(0,a.rating)+'☆☆☆☆☆'.slice(a.rating);p.textContent=a.message;b.textContent=a.name;li.append(st,p,b);s.querySelector('ul').appendChild(li)})}).catch(function(){});
+})();

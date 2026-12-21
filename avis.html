@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Avis — Admin</title>
+<style>body{font:15px system-ui,sans-serif;background:#1a0816;color:#f7e9f3;max-width:600px;margin:auto;padding:16px}div{background:#ffffff12;border-radius:14px;padding:14px;margin:10px 0;overflow-wrap:anywhere}button{font:inherit;border:0;border-radius:99px;padding:9px 16px;margin-inline-end:8px}a{color:#f08ad0}</style></head><body>
+<a href="admin.html">← Admin</a><h2>Avis clients</h2><main></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script><script src="config.js"></script>
+<script>
+var db=supabase.createClient(CFG.url,CFG.key),m=document.querySelector('main');
+async function load(){
+  if(!(await db.auth.getSession()).data.session){m.textContent='Connectez-vous d’abord dans la page Admin.';return}
+  var r=await db.from('reviews').select('*').order('created_at',{ascending:false});
+  if(r.error){m.textContent=r.error.message;return}
+  m.textContent=r.data.length?'':'Aucun avis.';
+  r.data.forEach(function(a){
+    var d=document.createElement('div'),p=document.createElement('p');
+    p.textContent=a.name+' — '+a.rating+'/5 — '+(a.approved?'publié':'en attente')+' : '+a.message;d.append(p);
+    function btn(t,f){var b=document.createElement('button');b.textContent=t;b.onclick=async function(){var x=await f();if(x){if(x.error)alert(x.error.message);load()}};d.append(b)}
+    btn(a.approved?'Masquer':'Publier',function(){return db.from('reviews').update({approved:!a.approved}).eq('id',a.id)});
+    btn('Supprimer',function(){return confirm('Supprimer cet avis ?')?db.from('reviews').delete().eq('id',a.id):null});
+    m.append(d)})}
+load();
+</script></body></html>
