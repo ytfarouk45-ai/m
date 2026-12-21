@@ -1,30 +1,33 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Admin — Mr Barista</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;background:#f6f1e9;color:#2c1d14;display:flex;height:100dvh}
-[hidden]{display:none!important}
-aside{width:180px;background:#2c1d14;padding:12px;display:flex;flex-direction:column;gap:8px}
-button,select,input{font:inherit;padding:8px 10px;border:1px solid #cdbba6;border-radius:6px;background:#fff;color:#2c1d14}
-button{cursor:pointer}.pri{background:#8a4b25;color:#fff;border-color:#8a4b25}
-main{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
-.bar{display:flex;gap:6px;padding:8px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #ddd0bf;max-height:38dvh;overflow:auto}
-input[type=color]{width:42px;height:36px;padding:2px}
-iframe{flex:1;border:0;width:100%;min-height:0}
-#stats{padding:20px;overflow:auto}table{width:100%;max-width:560px;border-collapse:collapse;margin-bottom:24px}td{padding:8px;border-bottom:1px solid #ddd0bf}
-.big{display:flex;gap:32px;flex-wrap:wrap}.big b{display:block;font-size:34px}
-#login{margin:auto;display:grid;gap:10px;width:min(300px,90vw)}
-#msg{position:fixed;bottom:12px;right:12px;background:#2c1d14;color:#fff;padding:10px 14px;border-radius:6px}
-@media(max-width:700px){body{flex-direction:column}aside{width:auto;flex-direction:row;overflow:auto;flex:none}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:14px Inter,system-ui,sans-serif;color:#f7e9f3;height:100dvh;display:flex;gap:12px;padding:12px;background:radial-gradient(120% 90% at 30% 0,#4a1740,#1a0816 60%,#10050d)}
+aside{width:220px;flex:none;background:#ffffff0d;border:1px solid #ffffff17;border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:6px}
+aside h1{font-size:17px;margin:4px 8px 18px}aside button,aside a{text-align:left;background:none;border:0;color:#d9bfd2;border-radius:12px;padding:11px 14px;text-decoration:none;font:inherit;cursor:pointer}
+aside button.on{background:#fff;color:#3a0f31;font-weight:600}aside [data-a=logout]{margin-top:auto}
+button,select,input{font:inherit;color:#f7e9f3;background:#ffffff12;border:1px solid #ffffff22;border-radius:99px;padding:8px 14px}button{cursor:pointer}option{color:#000}
+button:hover{border-color:#f08ad0}.pri{background:#f08ad0;border-color:#f08ad0;color:#2b0823;font-weight:600}
+main{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;border:1px solid #ffffff17;border-radius:22px;background:#ffffff08;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;gap:6px;padding:10px;align-items:center;max-height:36dvh;overflow:auto}.bar input[type=number]{width:84px}input[type=color]{width:40px;height:36px;padding:3px}
+iframe{flex:1;width:100%;border:0;background:#fff;min-height:0}
+#stats{padding:22px;overflow:auto}.head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}h2{font:400 30px Georgia,serif;margin:0 0 18px}h3{font-size:13px;color:#c9a9c0;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.box{background:#ffffff0b;border:1px solid #ffffff17;border-radius:18px;padding:16px}.box b{font-size:32px;display:block}
+.two{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:12px}.two svg{width:100%;height:170px}.gauge{text-align:center}.gauge svg{max-width:220px}
+.row{margin:10px 0}.row span{display:flex;justify-content:space-between;gap:8px}.row i{display:block;height:8px;border-radius:9px;background:#f08ad0;margin-top:5px}
+#login{margin:auto;display:grid;gap:12px;width:min(320px,100%)}#msg{position:fixed;right:16px;bottom:16px;background:#fff;color:#3a0f31;padding:11px 16px;border-radius:12px;z-index:9}
+@media(max-width:760px){body{flex-direction:column;padding:8px;gap:8px}aside{width:auto;flex-direction:row;overflow:auto;padding:8px}aside h1{display:none}aside button,aside a{white-space:nowrap}aside [data-a=logout]{margin:0}.two{grid-template-columns:1fr}}
 </style></head><body>
 <div id="login"><h2>Administration</h2><input id="em" type="email" placeholder="E-mail"><input id="pw" type="password" placeholder="Mot de passe"><button class="pri" id="go">Se connecter</button></div>
-<aside hidden><button data-a="stats">Statistiques</button><button data-a="design">Design du site</button><button data-a="logout">Déconnexion</button></aside>
+<aside hidden><h1>☕ Mr Barista</h1><button data-a="stats" class="on">◧ Statistiques</button><button data-a="design">✎ Design du site</button><a href="/" target="_blank">↗ Voir le site</a><button data-a="logout">Déconnexion</button></aside>
 <main hidden>
-<div id="stats"><select id="days"><option value="1">24 heures</option><option value="7" selected>7 jours</option><option value="30">30 jours</option><option value="3650">Tout</option></select><div id="out"></div></div>
+<div id="stats"><div class="head"><h2>Tableau de bord</h2><select id="days"><option value="1">24 heures</option><option value="7" selected>7 jours</option><option value="30">30 jours</option><option value="3650">Tout</option></select></div><div id="out"></div></div>
 <div class="bar" id="bar" hidden>
 <button class="pri" data-a="publish">Publier</button><button data-a="save">Enregistrer le brouillon</button><button data-a="undo">Annuler</button><button data-a="restore">Version précédente</button>
 <select id="font"><option value="">Police</option><option>Playfair Display</option><option>Inter</option><option>Pinyon Script</option><option>Georgia</option><option>Arial</option></select>
 <input id="size" type="number" min="8" max="200" placeholder="Taille" style="width:80px"><input id="color" type="color" title="Couleur du texte">
 <button data-a="bold"><b>G</b></button><button data-a="italic"><i>I</i></button><button data-a="link">Lien</button><button data-a="media">Image / vidéo</button><span style="border-left:1px solid #cdbba6;margin:0 4px;padding-left:8px">Portrait :</span><input id="imgW" type="number" min="5" max="200" placeholder="Largeur %" style="width:82px"><input id="imgH" type="number" min="10" max="150" placeholder="Hauteur vh" style="width:88px"><input id="imgX" type="number" min="-50" max="150" placeholder="X %" style="width:66px"><input id="imgY" type="number" min="-50" max="150" placeholder="Y %" style="width:66px"><button data-a="imgapply">Appliquer portrait</button><button data-a="imgdelete">Masquer portrait</button>
-<button data-a="card">+ Carte</button><button data-a="text">+ Texte</button><button data-a="section">+ Section</button>
+<button data-a="parent">⬆ Sélectionner le bloc</button><button data-a="addmedia" class="pri">+ Image / vidéo</button><button data-a="card">+ Carte</button><button data-a="text">+ Texte</button><button data-a="section">+ Section</button>
 <button data-a="up">Section ↑</button><button data-a="down">Section ↓</button><button data-a="del">Supprimer l’élément</button><button data-a="delsec">Supprimer la section</button>
 <span id="vars">Couleurs du site : </span></div>
 <iframe id="f" sandbox="allow-same-origin" hidden></iframe>
