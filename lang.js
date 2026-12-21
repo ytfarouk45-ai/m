@@ -17,7 +17,9 @@ var T={
 "Petit-déjeuner équilibré":"Balanced breakfast","Œufs, pain complet, fruits secs & noix":"Eggs, wholemeal bread, dried fruit & nuts",
 "Certificat de formation":"Training certificate","Formation réussie":"Training completed","Certificat remis par MR BARISTA":"Certificate awarded by MR BARISTA",
 "Une formation ? Un événement ?":"Training? An event?","Écrivez-moi sur Instagram, on en parle.":"Message me on Instagram and let’s talk.",
-"Me contacter":"Contact me","abonnés":"followers","publications":"posts","spécialités":"specialties","RÉALISÉ PAR":"MADE BY"
+"Me contacter":"Contact me","abonnés":"followers","publications":"posts","spécialités":"specialties","RÉALISÉ PAR":"MADE BY",
+"Langue : haut gauche":"Language: top left","Langue : haut centre":"Language: top centre","Langue : bas gauche":"Language: bottom left","Langue : bas droite":"Language: bottom right","📱 Mobile":"📱 Mobile","🖥 Ordinateur":"🖥 Desktop",
+"Administration":"Administration","Se connecter":"Sign in","◧ Statistiques":"◧ Statistics","✎ Design du site":"✎ Site design","↗ Voir le site":"↗ View site","Déconnexion":"Log out","Tableau de bord":"Dashboard","24 heures":"24 hours","7 jours":"7 days","30 jours":"30 days","Tout":"All","Publier":"Publish","Enregistrer le brouillon":"Save draft","Annuler":"Undo","Version précédente":"Previous version","Police":"Font","Lien":"Link","Image / vidéo":"Image / video","Portrait :":"Portrait:","Appliquer portrait":"Apply portrait","Masquer portrait":"Hide portrait","⬆ Sélectionner le bloc":"⬆ Select block","+ Image / vidéo":"+ Image / video","+ Carte":"+ Card","+ Texte":"+ Text","+ Section":"+ Section","Section ↑":"Section ↑","Section ↓":"Section ↓","Supprimer l’élément":"Delete element","Supprimer la section":"Delete section","Couleurs du site :":"Site colours:","Visites":"Visits","Visiteurs uniques":"Unique visitors","Clics":"Clicks","Jours actifs":"Active days","Visites par jour":"Visits per day","Clics pour 100 visites":"Clicks per 100 visits","Les éléments les plus cliqués":"Most clicked items","Aucune donnée":"No data","Aucun clic pour le moment":"No clicks yet","✕ Fermer":"✕ Close","Vidéo":"Video","Bouton / lien":"Button / link","Carte":"Card","Élément":"Element","Remplacer par une image / vidéo":"Replace with image / video","Mettre une image / vidéo ici":"Put an image / video here","Largeur (%)":"Width (%)","Titre":"Title","Texte du bouton":"Button text","Texte":"Text","Lien (https://…)":"Link (https://…)","Taille du texte":"Text size","Couleur du texte":"Text colour","Supprimer":"Delete","Annuler la dernière modification":"Undo last change","Brouillon enregistré":"Draft saved","Publié. Actualisez le site pour voir.":"Published. Refresh the site to see it.","Pas encore de version précédente":"No previous version yet"
 };
 var lang='fr',src=new WeakMap();
 try{lang=localStorage.lang||'fr'}catch(e){}
@@ -31,19 +33,31 @@ function tr(node,key,val,set){
 }
 var btn=document.createElement('button');btn.id='lang';btn.type='button';
 var st=document.createElement('style');
-st.textContent='#lang{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:5vw;z-index:60;padding:9px 14px;border:1px solid #2c1d1433;border-radius:99px;background:#f6f1e9ee;color:#2c1d14;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.08em;cursor:pointer}';
+st.textContent='#lang{position:fixed;z-index:60;margin:0;padding:2px 5px;border:0;border-radius:99px;background:#f6f1e9b3;color:#2c1d14;font:600 9px/12px Inter,system-ui,sans-serif;cursor:pointer}#lang::after{content:"";position:absolute;inset:-8px}';
+var POS={tl:{top:1,left:1},tc:{top:1,center:1},bl:{bottom:1,left:1},br:{bottom:1,right:1}};
+function place(){
+  if(document.querySelector('aside'))return;
+  var p=POS[getComputedStyle(document.documentElement).getPropertyValue('--lang-pos').trim()]||POS.tl,s=btn.style;
+  s.top=p.top?'calc(env(safe-area-inset-top,0px) + 4px)':'auto';
+  s.bottom=p.bottom?'calc(env(safe-area-inset-bottom,0px) + 4px)':'auto';
+  s.left=p.left?'4px':p.center?'50%':'auto';
+  s.right=p.right?'4px':'auto';
+  s.transform=p.center?'translateX(-50%)':'none';
+}
 function apply(){
+  place();
   var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
   while((n=w.nextNode())){if(n.parentNode===btn||/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName))continue;
     (function(n){tr(n,'t',n.nodeValue,function(v){n.nodeValue=v})})(n)}
   document.querySelectorAll('img[alt]').forEach(function(i){tr(i,'alt',i.alt,function(v){i.alt=v})});
   document.documentElement.lang=lang;
-  btn.textContent=lang==='fr'?'EN':'FR';
+  var label=lang==='fr'?'EN':'FR';if(btn.textContent!==label)btn.textContent=label;
   btn.setAttribute('aria-label',lang==='fr'?'Switch to English':'Passer en français');
 }
 btn.onclick=function(){lang=lang==='fr'?'en':'fr';try{localStorage.lang=lang}catch(e){}apply()};
-document.head.appendChild(st);document.body.appendChild(btn);
+var side=document.querySelector('aside');
+if(side)side.insertBefore(btn,side.querySelector('[data-a=logout]'));else{document.head.appendChild(st);document.body.appendChild(btn)}
 apply();
 // le contenu peut être remplacé après chargement (Supabase)
-new MutationObserver(apply).observe(document.getElementById('root'),{childList:true,subtree:true});
+new MutationObserver(apply).observe(document.getElementById('root')||document.body,{childList:true,subtree:true});
 })();

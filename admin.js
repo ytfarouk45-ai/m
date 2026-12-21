@@ -15,12 +15,18 @@ async function stats(){
   if(!s.top.length)box.append('Aucun clic pour le moment');
 }
 $('days').onchange=stats;
+$('langpos').onchange=function(){if(!R)return;snap();vars['--lang-pos']=this.value;D.documentElement.style.setProperty('--lang-pos',this.value)};
+$('mob').onclick=function(){
+  var on=!f.dataset.mob;f.dataset.mob=on?'1':'';
+  f.style.width=on?'390px':'';f.style.maxWidth='100%';f.style.alignSelf=on?'center':'';
+  this.textContent=on?'🖥 Ordinateur':'📱 Mobile';
+};
 var CSS='.rv,.step,.sigimg,.name,.tag,.sub,.person{opacity:1!important;animation:none!important;clip-path:none!important;transition:none!important}.rv,.step{transform:none!important}#rv,#rise,.hint{display:none!important}.mq div{animation:none!important}#line{stroke-dashoffset:0!important}.fr,.fr img,.person{pointer-events:auto!important}img[data-sel],video[data-sel],[style*=background-image][data-sel]{touch-action:none;cursor:move}#sig{pointer-events:none}#root *{pointer-events:auto!important}[data-sel]{outline:2px dashed #d0662a!important;outline-offset:3px}';
 async function design(){
   if(loaded)return;loaded=true;
   var doc=new DOMParser().parseFromString(await (await fetch('index.html',{cache:'no-store'})).text(),'text/html');
   var rows=ok(await db.from('content').select('*')),by={};rows.forEach(function(r){by[r.id]=r.data});
-  var c=by.draft||by.live;if(c){doc.getElementById('root').innerHTML=c.html;vars=c.vars||{}}
+  var c=[by.draft,by.live].filter(function(x){return x&&x.html&&!/[\u0600-\u06ff]/.test(x.html)})[0];if(c){doc.getElementById('root').innerHTML=c.html;vars=c.vars||{}}
   doc.getElementById('root').removeAttribute('style');
   doc.querySelectorAll('script').forEach(function(s){s.remove()});
   var st=doc.createElement('style');st.id='ed';st.textContent=CSS;doc.head.append(st);
@@ -34,6 +40,7 @@ function ready(){
     var i=document.createElement('input');i.type='color';i.title=n;
     v=vars[n]||v;i.value=v.length==4?'#'+v[1]+v[1]+v[2]+v[2]+v[3]+v[3]:v;
     i.onfocus=snap;i.oninput=function(){vars[n]=i.value;D.documentElement.style.setProperty(n,i.value);dirty=true};$('vars').append(i)});
+  $('langpos').value=vars['--lang-pos']||'tl';
   counters();
   drag();
   D.addEventListener('click',function(e){e.preventDefault();pick(e.target)},true);

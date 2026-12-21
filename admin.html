@@ -31,8 +31,9 @@ iframe{flex:1;width:100%;border:0;background:#fff;min-height:0}
 <button data-a="bold"><b>G</b></button><button data-a="italic"><i>I</i></button><button data-a="link">Lien</button><button data-a="media">Image / vidéo</button><span style="border-left:1px solid #cdbba6;margin:0 4px;padding-left:8px">Portrait :</span><input id="imgW" type="number" min="5" max="200" placeholder="Largeur %" style="width:82px"><input id="imgH" type="number" min="10" max="150" placeholder="Hauteur vh" style="width:88px"><input id="imgX" type="number" min="-50" max="150" placeholder="X %" style="width:66px"><input id="imgY" type="number" min="-50" max="150" placeholder="Y %" style="width:66px"><button data-a="imgapply">Appliquer portrait</button><button data-a="imgdelete">Masquer portrait</button>
 <button data-a="parent">⬆ Sélectionner le bloc</button><button data-a="addmedia" class="pri">+ Image / vidéo</button><button data-a="card">+ Carte</button><button data-a="text">+ Texte</button><button data-a="section">+ Section</button>
 <button data-a="up">Section ↑</button><button data-a="down">Section ↓</button><button data-a="del">Supprimer l’élément</button><button data-a="delsec">Supprimer la section</button>
+<button id="mob" type="button">📱 Mobile</button><select id="langpos"><option value="tl">Langue : haut gauche</option><option value="tc">Langue : haut centre</option><option value="bl">Langue : bas gauche</option><option value="br">Langue : bas droite</option></select>
 <span id="vars">Couleurs du site : </span></div>
 <iframe id="f" sandbox="allow-same-origin" hidden></iframe>
 </main><input type="file" id="file" accept="image/*,video/mp4,video/webm" hidden><div id="msg" hidden></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="config.js"></script><script src="admin.js"></script><script src="panel.js"></script></body></html>
+<script src="config.js"></script><script src="admin.js"></script><script src="panel.js"></script><script src="lang.js"></script></body></html>
