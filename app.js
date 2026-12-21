@@ -117,5 +117,5 @@
       .then(function(){send.disabled=false})};
   fetch(api+'?approved=eq.true&select=name,message,rating&order=created_at.desc&limit=12',{headers:H}).then(function(r){return r.ok?r.json():[]}).then(function(l){
     l.forEach(function(a){var li=document.createElement('li'),st=document.createElement('span'),p=document.createElement('p'),b=document.createElement('b');
-      st.className='st';st.textContent='★★★★★'.slice(0,a.rating)+'☆☆☆☆☆'.slice(a.rating);p.textContent=a.message;b.textContent=a.name;li.append(st,p,b);s.querySelector('ul').appendChild(li)})}).catch(function(){});
+      st.className='st';st.textContent='★★★★★'.slice(0,a.rating)+'☆☆☆☆☆'.slice(a.rating);p.textContent=a.message;b.textContent=a.name;li.dataset.i=(Array.from(a.name.trim())[0]||'').toUpperCase();li.append(st,p,b);s.querySelector('ul').appendChild(li)})}).catch(function(){});
 })();
