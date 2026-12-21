@@ -7,7 +7,7 @@
     var r=await fetch(C.url+'/rest/v1/content?id=eq.live&select=data',{headers:H,cache:'no-store',signal:ctl.signal});
     if(!r.ok)throw new Error('Content API '+r.status);
     var d=(await r.json())[0];
-    if(d&&d.data&&typeof d.data.html==='string'){
+    if(d&&d.data&&typeof d.data.html==='string'&&!/[\u0600-\u06ff]/.test(d.data.html)){
       root.innerHTML=d.data.html;
       for(var k in (d.data.vars||{}))document.documentElement.style.setProperty(k,d.data.vars[k]);
       // Do not let an old/broken Supabase draft hide the local portfolio assets.
