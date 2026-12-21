@@ -98,12 +98,18 @@
   var note=0,stars=s.querySelector('.stars'),form=s.querySelector('form'),msg=s.querySelector('[role=status]');
   function paint(){[].forEach.call(stars.children,function(b,i){b.textContent=i<note?'★':'☆';b.setAttribute('aria-pressed',i<note)})}
   [1,2,3,4,5].forEach(function(n){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',n+' sur 5');b.onclick=function(){note=n;paint()};stars.appendChild(b)});paint();
+  function thanks(){
+    var o=document.createElement('div');o.className='ty';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+    o.innerHTML='<div><span>★★★★★</span><b>Merci !</b><p>Votre avis sera publié après validation.</p><button type="button">Fermer</button></div>';
+    document.body.appendChild(o);var b=o.querySelector('button');b.focus();
+    b.onclick=function(){o.remove()};o.onclick=function(e){if(e.target===o)o.remove()};
+  }
   form.onsubmit=function(e){
     e.preventDefault();
     if(!note){msg.textContent='Choisissez une note.';return}
     var send=form.querySelector('.send');send.disabled=true;
     fetch(api,{method:'POST',headers:H,body:JSON.stringify({name:form.elements.n.value.trim(),message:form.elements.m.value.trim(),rating:note})})
-      .then(function(r){if(!r.ok)throw 0;form.reset();note=0;paint();msg.textContent='Merci ! Votre avis sera publié après validation.'})
+      .then(function(r){if(!r.ok)throw 0;form.reset();note=0;paint();msg.textContent='';thanks()})
       .catch(function(){msg.textContent='Envoi impossible. Réessayez plus tard.'})
       .then(function(){send.disabled=false})};
   fetch(api+'?approved=eq.true&select=name,message,rating&order=created_at.desc&limit=12',{headers:H}).then(function(r){return r.ok?r.json():[]}).then(function(l){

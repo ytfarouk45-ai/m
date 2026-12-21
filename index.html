@@ -124,6 +124,28 @@ h2{font-weight:700;font-size:clamp(32px,5vw,64px);letter-spacing:-.01em;position
 .av form{display:grid;gap:12px;max-width:440px;margin:auto}
 .av input,.av textarea{font:inherit;font-size:16px;padding:12px;border:1px solid var(--ink);border-radius:6px;background:transparent;color:var(--ink)}
 .av .stars button{border:0;padding:4px;font-size:32px;color:var(--gold)}
+
+.av{position:relative;isolation:isolate;max-width:none;padding:8vh max(5vw,calc(50% - 410px)) 4vh;overflow:hidden}
+.av::before{content:"";position:absolute;inset:0;z-index:-1;background:
+ radial-gradient(circle at 12% 28%,rgba(184,135,58,.55),transparent 34%),
+ radial-gradient(circle at 88% 52%,rgba(120,66,22,.45),transparent 36%),
+ radial-gradient(circle at 35% 82%,rgba(201,140,52,.4),transparent 32%);
+ -webkit-mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
+.av+.contact{padding-top:3vh;padding-bottom:6vh}
+.av li,.av form,.av .send{-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 30px rgba(23,16,11,.1),inset 0 1px 0 rgba(255,255,255,.7)}
+.av li{background:rgba(255,255,255,.35);border-radius:20px;padding:22px}
+.av form{background:rgba(255,255,255,.3);border-radius:26px;padding:24px 20px;margin-top:28px}
+.av input,.av textarea{background:rgba(255,255,255,.45);border:1px solid rgba(23,16,11,.18);border-radius:14px}
+.av input:focus,.av textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+.av .send{background:rgba(23,16,11,.78);color:var(--bg);border-color:rgba(255,255,255,.3);padding:14px}
+.av .stars button{background:transparent}
+.av ul:empty{display:none}
+
+.ty{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(23,16,11,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.ty>div{width:100%;max-width:340px;text-align:center;padding:30px 24px;border-radius:26px;background:rgba(239,238,233,.82);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 60px rgba(23,16,11,.3);color:var(--ink)}
+.ty b{display:block;font:700 30px "Playfair Display",Georgia,serif;margin:6px 0 10px}
+.ty span{color:var(--gold);font-size:26px;letter-spacing:4px}
+.ty button{margin-top:20px;font:inherit;padding:12px 34px;border:0;border-radius:99px;background:var(--ink);color:var(--bg);cursor:pointer}
 </style>
 </head>
 <body>
