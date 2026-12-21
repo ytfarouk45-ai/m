@@ -140,6 +140,12 @@ h2{font-weight:700;font-size:clamp(32px,5vw,64px);letter-spacing:-.01em;position
 .av .send{background:rgba(23,16,11,.78);color:var(--bg);border-color:rgba(255,255,255,.3);padding:14px}
 .av .stars button{background:transparent}
 .av ul:empty{display:none}
+.av .add{margin-top:8px;padding:9px 18px}
+.av ul:empty+.add{margin-top:24px}
+.av dialog{box-sizing:border-box;width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);margin:auto;padding:0;border:0;border-radius:26px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(23,16,11,.3)}
+.av dialog::backdrop{background:rgba(23,16,11,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.av dialog form{margin:0;max-width:none;background:transparent;text-align:center}
+.av dialog .x{justify-self:end;border:0;padding:0 6px;font-size:28px;line-height:1}
 
 .ty{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(23,16,11,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .ty>div{width:100%;max-width:340px;text-align:center;padding:30px 24px;border-radius:26px;background:rgba(239,238,233,.82);border:1px solid rgba(255,255,255,.8);box-shadow:0 20px 60px rgba(23,16,11,.3);color:var(--ink)}

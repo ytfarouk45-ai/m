@@ -93,9 +93,12 @@
   var C=window.CFG,c=document.querySelector('.contact');if(!C||!c)return;
   var H={apikey:C.key,'Content-Type':'application/json'},api=C.url+'/rest/v1/reviews';
   var s=document.createElement('section');s.className='av';
-  s.innerHTML='<h2>Avis clients</h2><ul></ul><form><div class="stars" role="group" aria-label="Note"></div><input name="n" placeholder="Votre nom" aria-label="Votre nom" required maxlength="40"><textarea name="m" rows="3" placeholder="Votre avis" aria-label="Votre avis" required maxlength="400"></textarea><button class="send">Envoyer mon avis</button><p role="status"></p></form>';
+  s.innerHTML='<h2>Avis clients</h2><ul></ul><button type="button" class="add" aria-haspopup="dialog">Ajouter un avis</button><dialog aria-label="Ajouter un avis"><form><button type="button" class="x" aria-label="Fermer">×</button><div class="stars" role="group" aria-label="Note"></div><input name="n" placeholder="Votre nom" aria-label="Votre nom" required maxlength="40"><textarea name="m" rows="3" placeholder="Votre avis" aria-label="Votre avis" required maxlength="400"></textarea><button class="send">Envoyer mon avis</button><p role="status"></p></form></dialog>';
   c.parentNode.insertBefore(s,c);
-  var note=0,stars=s.querySelector('.stars'),form=s.querySelector('form'),msg=s.querySelector('[role=status]');
+  var note=0,stars=s.querySelector('.stars'),form=s.querySelector('form'),msg=s.querySelector('[role=status]'),dlg=s.querySelector('dialog');
+  s.querySelector('.add').onclick=function(){msg.textContent='';dlg.showModal()};
+  s.querySelector('.x').onclick=function(){dlg.close()};
+  dlg.onclick=function(e){if(e.target===dlg)dlg.close()};
   function paint(){[].forEach.call(stars.children,function(b,i){b.textContent=i<note?'★':'☆';b.setAttribute('aria-pressed',i<note)})}
   [1,2,3,4,5].forEach(function(n){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label',n+' sur 5');b.onclick=function(){note=n;paint()};stars.appendChild(b)});paint();
   function thanks(){
@@ -109,7 +112,7 @@
     if(!note){msg.textContent='Choisissez une note.';return}
     var send=form.querySelector('.send');send.disabled=true;
     fetch(api,{method:'POST',headers:H,body:JSON.stringify({name:form.elements.n.value.trim(),message:form.elements.m.value.trim(),rating:note})})
-      .then(function(r){if(!r.ok)throw 0;form.reset();note=0;paint();msg.textContent='';thanks()})
+      .then(function(r){if(!r.ok)throw 0;form.reset();note=0;paint();msg.textContent='';dlg.close();thanks()})
       .catch(function(){msg.textContent='Envoi impossible. Réessayez plus tard.'})
       .then(function(){send.disabled=false})};
   fetch(api+'?approved=eq.true&select=name,message,rating&order=created_at.desc&limit=12',{headers:H}).then(function(r){return r.ok?r.json():[]}).then(function(l){
